@@ -20,7 +20,7 @@ from retrieval import Retriever
 
 from anthropic import Anthropic
 
-MODEL = "claude-sonnet-4-5-20250929"
+MODEL = "claude-haiku-4-5-20251001"
 
 SYSTEM_PROMPT = """You are an AI assistant embedded in Hiver, a shared-inbox tool support agents \
 use to answer customer emails. Your job is to draft a suggested reply to an incoming customer \

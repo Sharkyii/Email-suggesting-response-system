@@ -1,0 +1,5 @@
+anthropic
+sentence-transformers
+rouge-score
+numpy
+gradio

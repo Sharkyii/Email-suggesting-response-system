@@ -40,7 +40,7 @@ import os
 
 from anthropic import Anthropic
 
-MODEL = "claude-sonnet-4-5-20250929"
+MODEL = "claude-haiku-4-5-20251001"
 
 JUDGE_TOOL = {
     "name": "submit_scores",
