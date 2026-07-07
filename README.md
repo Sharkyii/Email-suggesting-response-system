@@ -4,6 +4,8 @@ A RAG-grounded system that drafts suggested replies to customer support
 emails, plus an evaluation harness that measures whether those suggestions
 are actually good — not just plausible-looking.
 
+**Live demo:** https://huggingface.co/spaces/Shark26/hiver-email-reply-suggester
+
 ## Approach
 
 **Retrieval-augmented generation, not fine-tuning.** For each incoming
@@ -176,6 +178,25 @@ pip install -r requirements.txt
 echo "ANTHROPIC_API_KEY=sk-..." > .env
 ```
 
+`.env` is read automatically by every script here (`generate.py`, `llm_judge.py`,
+`run_eval.py`, `app.py`) via `os.environ["ANTHROPIC_API_KEY"]` and is
+git-ignored, so it never gets committed. If you're running commands
+directly instead of relying on the scripts picking it up, export it into
+your shell first:
+
+```bash
+set -a && source .env && set +a
+```
+
+**On the hosted demo** (Hugging Face Spaces), there is no `.env` file at
+all — the key is stored as an encrypted **Space secret** instead (Settings →
+Variables and secrets on the Space page, or via
+`huggingface_hub.HfApi().add_space_secret(repo_id, "ANTHROPIC_API_KEY", value)`).
+Spaces injects secrets as environment variables into the running container,
+so the same `os.environ["ANTHROPIC_API_KEY"]` code path picks it up with no
+code changes — only committed files are ever pushed to the Space, the key
+itself never enters git history.
+
 Rebuild the dataset from scratch (optional — `data/*.jsonl` is already committed):
 
 ```bash
@@ -206,6 +227,16 @@ python3 app.py
 Then open the printed local URL. Pick a sample test-set email from the
 dropdown (or paste your own) to see the suggested reply, the past emails it
 was grounded in, and the live judge scores.
+
+## Deployment
+
+The live demo above runs on a Hugging Face Space (`Shark26/hiver-email-reply-suggester`,
+free CPU tier). It's a separate, minimal deploy of just the runtime files
+(`app.py`, `requirements.txt`, `generator/`, `eval/llm_judge.py` +
+`eval/metrics.py`, and `data/train.jsonl` + `data/test.jsonl` — the RAG
+knowledge base and the dropdown's sample emails). The dataset-build scripts,
+validation suite, and eval reports stay in this GitHub repo only, since the
+Space only needs to serve the app.
 
 ## AI tool usage disclosure
 
