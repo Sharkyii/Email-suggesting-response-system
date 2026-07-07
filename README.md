@@ -181,6 +181,66 @@ exactly the kind of gap a single pass/fail check would have missed — the
 whole point of scoring on five separate axes instead of one blended
 "good/bad" number.
 
+## What I'd do next with more time
+
+If I had more runway, I wouldn't spend it on the generation prompt — I'd
+spend it chasing down the specific failures the eval already surfaced,
+because they're pointing at real, fixable problems rather than vague
+"make it better" territory.
+
+**Fix the sender/recipient confusion driving the worst groundedness scores.**
+Looking at the lowest-scoring responses (`collections-009`, `credit_reporting-010`,
+both scoring 1/5 on groundedness), the actual failure isn't the model being
+sloppy — it's that a CFPB narrative is written by a consumer *to the
+regulator, about a company*, not literally an email addressed *to* the
+company. Reused as-is, that framing is ambiguous about who's who, and the
+model sometimes resolves it wrong and confidently states things the company
+never said. The real fix is upstream, in `curate_labeled_subset.py`: either
+filter out narratives where the addressee is ambiguous, or add a
+normalization pass that rewrites the CFPB narrative into a clean
+company-directed email before it ever reaches the generator. That's a data
+problem, not a prompting problem, and no amount of prompt tuning fixes it.
+
+**Add a grounding self-check before the reply ships.** Right now generation
+is one shot — draft the reply, done. A cheap second pass (ask the model, or
+a smaller/cheaper one, to list every factual claim in the draft and flag any
+that aren't traceable to the incoming email) would catch exactly the kind
+of invented-capability claims that are dragging groundedness down, before
+the reply ever reaches an agent. This is the single change I'd expect to
+move the score the most, since groundedness is the weakest axis and the
+failure mode is narrow enough to catch mechanically.
+
+**Explicitly enumerate multi-part requests.** The completeness misses are
+mostly the model answering the first ask in a multi-part email and dropping
+the rest. Instead of leaving that to the model's judgment, I'd add an
+extraction step — pull out the distinct asks as a list first, then require
+the generation prompt to address each one — rather than hoping a single
+holistic pass catches all of them.
+
+**Grow the labeled set, but not randomly.** 53 training examples is thin,
+and I'd rather add the next 50 where they help most than just pad the count.
+I'd use the 1204-example unlabeled pool and prioritize authoring replies for
+whichever emails currently get weak, low-similarity retrieval matches (i.e.
+where the RAG system currently has nothing good to draw on) — that's where
+labeling effort actually buys something, versus adding more examples in a
+category that's already well covered.
+
+**Sanity-check the judge against a stronger model, and against humans.**
+The judge runs on Haiku for cost reasons, and I only validated it against
+synthetically-broken replies, not against real disagreement with a human
+rater. Before trusting these numbers for anything higher-stakes, I'd want
+(a) the same eval run with a stronger judge model to see if the rankings
+hold, and (b) a small sample scored by an actual support agent to check the
+rubric's scores against a real human's sense of "would I send this."
+
+**Try a cross-encoder rerank on top of retrieval.** Retrieval right now is
+a single embedding-similarity pass. A cheap second stage — rerank the top
+10 candidates with a cross-encoder before picking the final 3 few-shot
+examples — usually buys a meaningful precision improvement over bi-encoder
+similarity alone, and I haven't measured retrieval quality in isolation at
+all yet (only end-to-end through the judge score), so I don't actually know
+how much headroom is there.
+
 ## Repo layout
 
 ```
