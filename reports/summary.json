@@ -1,0 +1,14 @@
+{
+  "n": 17,
+  "mean_judge": {
+    "relevance": 3.706,
+    "groundedness": 2.941,
+    "completeness": 2.765,
+    "tone": 4.824,
+    "actionability": 2.588,
+    "overall": 3.365
+  },
+  "n_with_reference": 17,
+  "mean_rouge_l_f1": 0.253,
+  "mean_embedding_similarity": 0.881
+}

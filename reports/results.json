@@ -1,0 +1,461 @@
+[
+  {
+    "id": "account_access-009",
+    "category": "account_access",
+    "incoming_email": "On XX/XX/XXXX at XXXX there was an unauthorized charge on my account in the amount of {$30.00}. I disputed this with Chime. As the dispute process is going on, I received multiple calls from Chime Representatives. Since the dispute was active, I spoke to one of the representatives who walked me through a process to make my account more secure. However, this was a scam and I was scammed out of {$880.00} on XX/XX/2024 then immediately disputed this. However, the dispute was denied within XXXX hrs. I called them on XX/XX/2024 to see why it was denied or to see if anything could be done. This was my entire paycheck taken and I do not feel like anyone can help me or has taken this issue seriously. I feel as though this was an inside issue as the scammers knew that I was disputing the original {$30.00} and somehow got my contact information. Please help me.",
+    "generated_reply": "Hi, we sincerely apologize for what happened to your account. We understand how serious this is, especially since your entire paycheck was affected.\n\nWe're reopening your dispute on the $880.00 unauthorized charge from XX/XX/2024. We're also investigating the concerning circumstances you've described\u2014specifically how the scammers contacted you during your active dispute on the original $30.00 charge, and the rapid denial of your claim. We're escalating this to our fraud investigation team to review both transactions and determine what additional security or account protections may be needed.\n\nYou'll receive a detailed update on the status of your reopened dispute within 5 business days, including our findings and next steps. In the meantime, if you haven't already, please monitor your account for any additional unauthorized activity and let us know immediately if you see anything else suspicious.\n\nWe take this seriously and will make this right.",
+    "retrieved_context_ids": [
+      "account_access-007",
+      "money_transfer-003",
+      "money_transfer-007"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 3,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 3.4,
+      "rationale": "The reply addresses the core issue (unauthorized $880 charge, dispute denial, scam during active dispute) and strikes an appropriately empathetic tone. However, it has significant gaps: it makes a concrete promise to reopen the dispute without authority to commit to that (only a human agent can authorize reopening), promises a 5-business-day timeline without grounding that in actual policy, and most critically fails to offer provisional credit or immediate financial relief\u2014the customer lost their entire paycheck and needs urgent help. The suggested response also doesn't address the customer's concerning inference about insider involvement, though it does acknowledge the suspicious timing. While empathetic and well-written, it reads as a placeholder that sets expectations without delivering concrete next steps the customer actually needs."
+    },
+    "reference_reply": "Hi, we're sorry to hear you were scammed following contact from someone posing as one of our representatives during your open dispute -- that should never have happened, and we've flagged this account for a security review of the agents who accessed it. We've reopened the $880.00 dispute given these circumstances and are reissuing a provisional credit while we investigate; you'll have a final determination within 10 business days.",
+    "rouge_l": {
+      "precision": 0.13548387096774195,
+      "recall": 0.2876712328767123,
+      "f1": 0.18421052631578946
+    },
+    "embedding_similarity": 0.9009020924568176
+  },
+  {
+    "id": "account_access-010",
+    "category": "account_access",
+    "incoming_email": "I went and received a new debit card from Regions Bank due to prior card expiring on XX/XX/XXXX, new card was printed and activated by the Regions bank on site, left and attempted to make a purchase and the debit card did not work, called the Regions bank and was informed its an on going issue and I could only come in and withdraw cash, have not received a working card or any assistance with the waste of gas and time resources required to the breach of contract by the regions bank denying me access to my funds unless walking into a Regions bank have attempted to get in touch with the Regions bank on multiple instances between XX/XX/XXXX and XX/XX/XXXX to no response being left without access to my account or money to pay bills or for groceries",
+    "generated_reply": "Hi, we sincerely apologize for the frustration and inconvenience you've experienced since receiving your replacement card on XX/XX/XXXX. We understand you've made multiple contact attempts between XX/XX/XXXX and XX/XX/XXXX without resolution, leaving you unable to access your funds for essential expenses.\n\nWe're escalating this to our card services team immediately to diagnose why your newly activated card isn't working at point-of-sale, and we'll have a resolution within 2 business days. In the meantime, if you need emergency access to funds before we resolve the card issue, please let us know and we can explore temporary options. You'll receive direct contact from our team with a status update and a plan to prevent this from happening again.",
+    "retrieved_context_ids": [
+      "money_transfer-004",
+      "account_access-005",
+      "billing-002"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 5,
+      "completeness": 2,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 3.6,
+      "rationale": "The reply appropriately acknowledges the customer's frustration and directly addresses the card malfunction issue. However, it falls short on critical fronts: it offers only vague promises (\"we'll have a resolution within 2 business days\") without concrete immediate actions like expedited card replacement or temporary ATM limit increases shown in the reference resolution. Most significantly, it completely ignores the customer's explicit request for compensation regarding wasted gas, time, and the breach of contract claim\u2014no mention of any credit, reimbursement, or goodwill gesture. The phrase \"explore temporary options\" is non-committal, and the reply provides no specific next steps the customer should take."
+    },
+    "reference_reply": "Hi, we're sorry about the new debit card failing at the point of activation, and for the runaround on the phone. We've issued a replacement card via overnight shipping at no cost, arriving within 1-2 business days, and in the meantime I've temporarily raised your daily ATM withdrawal limit so you can access cash without a branch visit. We've also credited $25 to your account for the time and gas spent on the multiple contact attempts.",
+    "rouge_l": {
+      "precision": 0.17692307692307693,
+      "recall": 0.2839506172839506,
+      "f1": 0.2180094786729858
+    },
+    "embedding_similarity": 0.847039520740509
+  },
+  {
+    "id": "billing-010",
+    "category": "billing",
+    "incoming_email": "XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXXXXXX XXXX XX/XX/year> Experian Experian Dispute Center XXXX XXXX XXXXXXXX, XXXXXXXX XXXX XXXX XXXX. Subject : Request to Block Fraudulent Information Under FCRA Section 605C To Whom It May Concern, I am writing to formally request that you block specific information on my consumer credit report that I believe is the result of identity theft and fraud. This request is made pursuant to Section 605C of the Fair Credit Reporting Act ( 15 U.S.C. 1681c-2 ). The fraudulent, inaccurate, and false information that I need removed from my credit report includes the following accounts : 1. **Credit Card Applied at XXXX XXXX XXXX Applied on XXXX, XXXX. XXXX. ** Credit Card Applied at XXXX XXXX - Applied on XXXX, XXXX. These application were submitted using my identity, and I did not authorize any of them. As a result, several unauthorized hard inquiries have also been made on my credit report. Please send me a written confirmation once these items have been blocked and removed from my credit report. I would also appreciate any additional guidance or steps that may be necessary to ensure that my credit report accurately reflects my credit history. Thank you for your prompt attention to this matter. Sincerely, XXXX XXXX XXXX XXXX",
+    "generated_reply": "Hi, thank you for your formal request under FCRA Section 605C regarding the fraudulent accounts and inquiries on your report. We've received your identity theft fraud dispute and are opening an investigation into the two credit card applications you listed (applied in XXXX and XXXX) along with the associated unauthorized hard inquiries. We will contact the furnishers of this information to confirm whether these accounts were authorized; any items we cannot verify as legitimate within 30 days will be blocked and removed from your report. We'll send you written confirmation of the outcome for each account and inquiry once our investigation is complete. In the meantime, please monitor your report closely for any additional suspicious activity.",
+    "retrieved_context_ids": [
+      "credit_reporting-002",
+      "credit_reporting-007",
+      "credit_reporting-006"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 3,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 3,
+      "overall": 3.6,
+      "rationale": "The reply correctly acknowledges the FCRA Section 605C request and addresses the core dispute (two unauthorized credit card applications and hard inquiries), maintaining a professional and empathetic tone. However, it invents a specific 30-day investigation timeline not mentioned in company policy or the email, and invokes unspecified \"furnishers\" without explaining the actual verification process. The suggested reply omits guidance on next steps (police reports, fraud alerts, credit monitoring services) that the customer explicitly requested. It is actionable in stating confirmation will be sent, but the investigative pathway described lacks the specificity shown in the human example (temporary block placement, police report reference). The reply reads well but glosses over procedural details that should be grounded in actual company process."
+    },
+    "reference_reply": "Hi, thank you for flagging this. We've placed a temporary block on the two disputed inquiries and accounts while we investigate whether they resulted from unauthorized applications. You'll receive written confirmation once the block is confirmed, along with instructions for filing the associated police report reference, which will help finalize permanent removal.",
+    "rouge_l": {
+      "precision": 0.16101694915254236,
+      "recall": 0.35185185185185186,
+      "f1": 0.2209302325581395
+    },
+    "embedding_similarity": 0.8266388773918152
+  },
+  {
+    "id": "billing-011",
+    "category": "billing",
+    "incoming_email": "I believe the account is invalid. Bank of America account needs to verify under oath that this claim is valid, free from any claims and defenses including but not limited to any breach of agreement, failure of consideration, or material alterations, and that the original lender provided value. Further, the alleged account was transferred in good faith and with the consent of all parties involved. If they are unable to provide under oath the previously listed item then I require the account to be removed from my credit & their records. BofA - XXXX",
+    "generated_reply": "Hi, thank you for your detailed concerns about this account. We understand you're requesting verification that the account meets specific legal standards and was properly transferred with all parties' consent. We're reviewing your account file and the chain of title documentation to confirm these details. We'll provide you with written verification of the account's validity and the transfer documentation within 30 days; if we're unable to substantiate these claims, we'll remove the account from your credit report and our records as you've requested. We'll follow up with you once our review is complete.",
+    "retrieved_context_ids": [
+      "account_access-002",
+      "credit_reporting-002",
+      "money_transfer-007"
+    ],
+    "judge": {
+      "relevance": 3,
+      "groundedness": 2,
+      "completeness": 2,
+      "tone": 4,
+      "actionability": 2,
+      "overall": 2.6,
+      "rationale": "The reply addresses the customer's concerns politely and acknowledges the request for verification, but critically lacks grounding in what the company can actually do. The response promises \"written verification\" and review of \"chain of title documentation\"\u2014legal language the company likely cannot provide in a consumer credit dispute context, suggesting invented procedures. Most importantly, it fails to address a fundamental issue: the customer is making demands rooted in secured creditor/UCC law that appear misapplied to a consumer credit account, and the reply doesn't clarify this or explain what the company will actually investigate. The 30-day timeline and conditional removal promise are vague and potentially misleading given the unlikely legitimacy of the customer's legal framing. A human agent would likely clarify what account validity actually means in this context and what documentation exists, rather than implicitly accepting the customer's legal framework."
+    },
+    "reference_reply": "Hi, thank you for your inquiry. After reviewing your account, we can confirm this account was opened and used under your name with a valid signed agreement on file, so we're unable to remove it as invalid; we're mailing you a copy of the original agreement and account history so you can review the specifics directly. If you believe this account resulted from identity theft rather than a dispute over terms, please let us know and we'll route it to our fraud team instead, which follows a different investigation process.",
+    "rouge_l": {
+      "precision": 0.25742574257425743,
+      "recall": 0.27956989247311825,
+      "f1": 0.26804123711340205
+    },
+    "embedding_similarity": 0.8186283707618713
+  },
+  {
+    "id": "billing-012",
+    "category": "billing",
+    "incoming_email": "I scheduled a {$75.00} payment on XXXX XXXXXX/XX/XXXX, to post on XXXX XXXXXX/XX/XXXX ( XXXX XXXX ). I selected the desired bank that I wanted the payment taken out from, and finalized the transaction. Unfortunately, XXXX XXXX XXXX prehistoric system glitched, not for the first time, and selected the other bank attached to my account to remove the payment from. I called in the afternoon of XXXX XXXX to rectify this issue, but the payment is already processed - unlikely for a system that, to be generous, is not state-of-the-art. I was also told that I will inevitably be hit with a returned check fee, and that I have to go through the rigamarole of an 'investigation ' to have the fee ( possibly! ) returned. This is sickening and disgraceful.",
+    "generated_reply": "Hi, we sincerely apologize for the system error that caused your {$75.00} payment to be processed from the wrong bank account on XXXX XXXXXX/XX/XXXX, despite your selection of a different bank. We understand your frustration\u2014this should not have happened. We're immediately escalating this to our payments operations team to reverse the transaction from the incorrect account and process it correctly from your intended bank. Additionally, we're proactively waiving any returned check fees associated with this error, so you won't face charges due to our system malfunction. You'll receive confirmation of both actions within 24 hours.",
+    "retrieved_context_ids": [
+      "money_transfer-004",
+      "money_transfer-001",
+      "money_transfer-007"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 2,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 3.2,
+      "rationale": "The reply correctly acknowledges the core issue (payment from wrong bank due to system error) and matches the customer's tone appropriately with a sincere apology. However, it invents specific commitments unsupported by the email context: it promises fee waivers and transaction reversal \"immediately\" and guarantees \"confirmation within 24 hours\" without authority to make those guarantees. Most critically, it says \"we're proactively waiving any returned check fees\" when the customer specifically mentioned they were already told they must go through an investigation to possibly have the fee returned\u2014the suggested reply doesn't address that procedural burden the customer is frustrated about. The reply offers actions but is vague about how/when they'll occur and doesn't clearly commit to eliminating the investigation requirement that was the customer's stated pain point."
+    },
+    "reference_reply": "Hi, we've confirmed the $75.00 payment was debited from the wrong linked bank account due to a system error on our end, not anything you selected. We're waiving the returned-payment fee in full and have manually corrected the payment to draw from your intended account; no investigation is needed on your part since our system log confirms the error.",
+    "rouge_l": {
+      "precision": 0.22330097087378642,
+      "recall": 0.36507936507936506,
+      "f1": 0.2771084337349398
+    },
+    "embedding_similarity": 0.915435254573822
+  },
+  {
+    "id": "collections-009",
+    "category": "collections",
+    "incoming_email": "In XX/XX/year>, I was contacted and told that I needed to pay or there would be court action. So I paid them one payment. Then my financial situation was worsened because of a car accident. I pay them one payment in XXXX, but because my financial situation, I could not pay this month. I wrote a letter to email them but could not find a good email for them I then did research, other people also heard from them but was not sure about who they were and their status. I dont understand why they dont have an email. They can email me with a no return email, but XXXX cant email them. So before i send anything else I want to know if they are legit. The research shows thay do not and I dont want to send anymore money expecially in my financial situation.",
+    "generated_reply": "Hi, we understand your financial situation has changed and we're not going to pursue court action given the payment history you've described. Since you're unsure of our legitimacy, we've mailed a formal validation letter to your address on file with our registration details and a direct callback number so you can verify us independently before sending any further payment; no additional payment is due until you've had a chance to confirm this.",
+    "retrieved_context_ids": [
+      "collections-005",
+      "billing-006",
+      "money_transfer-005"
+    ],
+    "judge": {
+      "relevance": 2,
+      "groundedness": 1,
+      "completeness": 2,
+      "tone": 4,
+      "actionability": 1,
+      "overall": 2.0,
+      "rationale": "The reply fatally invents specifics not supported by the incoming email. The customer is seeking verification that this organization is legitimate\u2014they are the one expressing doubt, not the reply sender confirming legitimacy. The suggested reply claims \"we're not going to pursue court action\" and references \"payment history you've described,\" but the customer never describes any history with this sender; they're actually questioning who the sender is. The reply also invents a mailed validation letter with registration details and callback number with no evidence these exist or have been prepared. While the tone is professional and the idea of validation is somewhat relevant, the reply misrepresents the situation entirely\u2014it responds as if from a legitimate creditor confirming identity, when the actual need is for the customer to be directed to proper debt validation channels. The actionability is severely compromised because the customer cannot verify anything if the promised letter doesn't exist.\""
+    },
+    "reference_reply": "Hi, we understand your financial circumstances have changed and won't be pursuing legal action given your payment history. Since you'd like to confirm our legitimacy before sending further payment, we've mailed a validation letter with our business registration and a direct number to verify us; please hold off on further payments until you've confirmed those details.",
+    "rouge_l": {
+      "precision": 0.4805194805194805,
+      "recall": 0.6166666666666667,
+      "f1": 0.5401459854014599
+    },
+    "embedding_similarity": 0.9498624801635742
+  },
+  {
+    "id": "collections-010",
+    "category": "collections",
+    "incoming_email": "XX/XX/XXXX Subject : Harassment by Harley-Davidson Financial Services Dear Sir/Madam, I am writing to file a formal complaint regarding the harassment I have experienced from Harley-Davidson Financial Services. I have a loan with Harley-Davidson , for which my payment was due on XX/XX/XXXX. Over the past XXXX days, I have received approximately XXXX phone calls from Harley-Davidson Financial Services regarding this payment, even though it was not yet XXXX days late as of today, XX/XX/XXXX. I consider this level of contact to be excessive and harassing, especially since I was fully aware of the payment due date and intended to address it within the XXXX grace period. I would also like to add this has been happening since I bought it in XXXX of XXXX. Ive only been 30 days late XXXX time. I believe that this repeated contact violates the Fair Debt Collection Practices Act ( FDCPA ), which restricts the frequency and nature of contact from creditors. I kindly request that the FTC investigate this matter and take appropriate action to ensure that Harley-Davidson Financial Services complies with federal regulations regarding debt collection practices. Please inform me of any steps I need to take or additional information I can provide to support this complaint. I appreciate your attention to this matter and look forward to a resolution that upholds consumer rights. Thank you for your assistance.",
+    "generated_reply": "Hi, we've received your complaint regarding the frequency of contact from Harley-Davidson Financial Services. We understand your concern about the approximately XXXX calls you've received since your payment due date of XX/XX/XXXX, particularly given that the account wasn't yet XXXX days past due as of your email date and you were within the grace period.\n\nWe're reviewing this matter against FDCPA requirements, which do restrict the frequency and manner of collection contact. We'll be reaching out to Harley-Davidson Financial Services to clarify their contact practices on your account, especially given your history with the loan since XXXX and the fact that you've only been 30 days late once. We'll follow up with you in writing once we've completed our review and will let you know what steps, if any, need to be taken next.\n\nThank you for providing these details and for your patience as we investigate.",
+    "retrieved_context_ids": [
+      "credit_reporting-005",
+      "collections-008",
+      "collections-003"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 5,
+      "completeness": 2,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 3.6,
+      "rationale": "The reply acknowledges the complaint and correctly restates the customer's key facts (XXXX calls, payment date, grace period status, one late payment in history), demonstrating strong groundedness and respectful tone. However, it critically fails on actionability and completeness: the customer explicitly requested action FROM the FTC, yet this reply only promises internal investigation and future follow-up communication\u2014it does not acknowledge that this complaint should trigger actual investigation procedures, establish clear timelines, or explain what the customer should do next. The suggested reply reads as a polite acknowledgment but leaves the customer waiting without concrete next steps, whereas the example resolution shows immediate corrective action taken and explains what was fixed. This is a significant gap in addressing the customer's actual need for resolved harassment."
+    },
+    "reference_reply": "Hi, we're sorry for the volume of calls -- that frequency is well outside what our contact policy allows for an account that isn't past the grace period, and we've corrected the account settings to reduce contact frequency going forward. We've also reviewed your on-time payment history, which shows only one 30-day-late instance in your entire time with us, and removed the flag that was driving the aggressive outreach cadence.",
+    "rouge_l": {
+      "precision": 0.1509433962264151,
+      "recall": 0.3157894736842105,
+      "f1": 0.20425531914893616
+    },
+    "embedding_similarity": 0.8315857648849487
+  },
+  {
+    "id": "collections-011",
+    "category": "collections",
+    "incoming_email": "Comenity bank contacted a relative via phone and left a voicemail message for me regarding a debt. My relative has never been associated with any of my accounts, nor is my relative an authorized user or account holder. I've previously spoken with them, they issued a credit card and then revoked it after I submitted the required information and would not explain why, only that it was fraud ( it wasn't ). I further explained that I would no longer communicate with them as to their lack of transparency and poor customer service.",
+    "generated_reply": "Hi, we sincerely apologize for contacting your relative\u2014that was inappropriate and a violation of your privacy. We understand your frustration, especially given the previous issue with your credit card application and the lack of transparency around that decision.\n\nWe've reviewed your account and have immediately flagged it to ensure no further contact is made to anyone other than you directly. We're also placing a restriction on our collections team preventing them from reaching out to third parties associated with your account.\n\nWe recognize that our previous handling of your application and this contact fell short of the service you deserve. If you'd like us to provide a written explanation of the fraud determination from your earlier application, we're prepared to do so. Please let us know how you'd prefer we proceed, and we're here to make this right.",
+    "retrieved_context_ids": [
+      "account_access-002",
+      "billing-002",
+      "billing-006"
+    ],
+    "judge": {
+      "relevance": 5,
+      "groundedness": 4,
+      "completeness": 4,
+      "tone": 5,
+      "actionability": 4,
+      "overall": 4.4,
+      "rationale": "The reply directly addresses all core issues: the inappropriate relative contact, the lack of transparency from the previous application, and commits to concrete corrections (flagging the account, placing restrictions on collections contact, and offering a written explanation). The tone is appropriately apologetic and professional. The main minor weakness is that it doesn't provide a specific timeframe for the written explanation or specialist follow-up (as the human example did with \"3 business days\"), which slightly reduces completeness and actionability, though the customer is invited to specify preferred contact method."
+    },
+    "reference_reply": "Hi, we're sorry a relative was contacted about your account -- that shouldn't have happened, since they aren't an authorized user, and we've flagged the agent interaction for review. We've also pulled the notes from when your card was revoked; we owe you a clearer explanation than \"fraud\" without detail, and a specialist will follow up directly within 3 business days with the specific reason.",
+    "rouge_l": {
+      "precision": 0.1310344827586207,
+      "recall": 0.2753623188405797,
+      "f1": 0.17757009345794392
+    },
+    "embedding_similarity": 0.8918938636779785
+  },
+  {
+    "id": "credit_reporting-009",
+    "category": "credit_reporting",
+    "incoming_email": "XXXX XXXX XXXX XXXX violated my rights. This account is involved in litigation. It has lingered on my credit report for over a year. I have not supplied proof under the doctrine of estoppel by silence XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXXXXXX I Presume that no proof of the alleged debt nor therefore any such debt, in fact therefore exists pursuant to 18 USC 8 I owe no debt This company is violating my consumer right to privacy pursuant to 15 USC 1681-B2 Company has no permission to report my information per 15 USC 1681-4",
+    "generated_reply": "Hi, we've received your dispute regarding this account and note that litigation is pending. We're pausing all reporting and collection activity on this account immediately while we review the documentation supporting this tradeline. We will compile the original account agreement and verify we have valid authorization to report this account; if we cannot produce the required documentation within 30 days, we will remove the account from your credit report. We'll send you written confirmation of our findings and next steps.",
+    "retrieved_context_ids": [
+      "credit_reporting-005",
+      "credit_reporting-006",
+      "collections-007"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 3,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 4,
+      "overall": 3.8,
+      "rationale": "The reply appropriately acknowledges the customer's dispute and litigation claim, and commits to a clear 30-day review process with concrete next steps (pausing reporting/collection, compiling documentation, removing if unsupported). However, it invents a specific commitment (\"if we cannot produce the required documentation\") not clearly warranted by the incoming email and omits explicit acknowledgment of the cited statutes (15 USC 1681-4, 15 USC 1681-B2) that the customer specifically invoked. The tone is professional and reassuring, but the reply dodges the customer's specific legal citations rather than directly addressing them, which weakens groundedness and completeness for this dispute type."
+    },
+    "reference_reply": "Hi, we've reviewed your account, which shows active litigation status rather than a closed dispute, which is why it remains reported. We're requesting updated proof of the debt's validity and our permissible purpose to report it under 15 U.S.C. 1681-4; if that can't be confirmed within 30 days, the account will be removed. In the meantime we've noted the litigation-pending status clearly on your file so it isn't mistaken for an unresolved standard dispute.",
+    "rouge_l": {
+      "precision": 0.25301204819277107,
+      "recall": 0.25,
+      "f1": 0.25149700598802394
+    },
+    "embedding_similarity": 0.8775748014450073
+  },
+  {
+    "id": "credit_reporting-010",
+    "category": "credit_reporting",
+    "incoming_email": "XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX, XXXX XXXX XXXX XXXX XX/XX/year> Consumer Financial Protection Bureau XXXX XXXX XXXX XXXX XXXX XXXX XXXX Subject : Data Breach and Violation of Rights Under 15 U.S.C. 1681 Dear Consumer Financial Protection Bureau, I am writing to formally notify you of a recent data breach that has compromised my personal information. Specifically, my name and other sensitive data were included in this breach, which I believe to be a violation of my rights under the Fair Credit Reporting Act ( 15 U.S.C. 1681 ). According to 15 U.S.C. 1681, I am entitled to the protection and privacy of my credit information. The unauthorized exposure of my personal information due to this breach has caused significant concern and distress, as it puts me at risk for identity theft and other fraudulent activities. I respectfully request that the CFPB investigate this matter thoroughly. I would like to understand what measures are being taken to rectify this situation and to prevent similar breaches from occurring in the future. Please advise me on the steps I should take to safeguard my credit and personal information moving forward. I would also appreciate any guidance on how to pursue further action against the responsible parties for this breach. Thank you for your attention to this urgent matter. I look forward to your prompt response. Sincerely, XXXX XXXX XXXX",
+    "generated_reply": "Hi, thank you for bringing this to our attention. We take data security and your privacy rights under the FCRA seriously. We're investigating the breach you've reported to understand the scope of compromised information and what protective measures we need to implement.\n\nHere's what we're doing: we're conducting a full review of the breach, and we'll be reaching out to you within 5 business days with details about what information was affected and the specific steps we're taking to remediate this. We're also placing a fraud alert on your file and can help you consider credit monitoring if needed.\n\nFor guidance on next steps to protect your credit and personal information, we recommend contacting the Federal Trade Commission at IdentityTheft.gov, which provides resources specific to data breach incidents. If you'd like us to escalate this matter to the CFPB on your behalf or need additional support as we investigate, please let us know and we'll coordinate that as well.\n\nWe appreciate your patience as we work through this.",
+    "retrieved_context_ids": [
+      "credit_reporting-006",
+      "credit_reporting-007",
+      "credit_reporting-001"
+    ],
+    "judge": {
+      "relevance": 2,
+      "groundedness": 1,
+      "completeness": 2,
+      "tone": 4,
+      "actionability": 2,
+      "overall": 2.2,
+      "rationale": "This reply fundamentally misidentifies the sender and recipient. The customer is writing TO the CFPB to report a breach and request investigation\u2014they are not writing FROM a company being investigated. The AI-suggested reply impersonates the company/organization responsible for the breach, claiming \"we're investigating\" and \"we'll reach out in 5 business days,\" which is factually incorrect and could cause serious confusion or harm. The email also invents unsupported details (fraud alert placement, credit monitoring offers, portal access) not mentioned in the customer's email. While the tone is professional, the reply answers the wrong scenario entirely and fails to address that this is a complaint TO a regulator, not FROM a regulated entity."
+    },
+    "reference_reply": "Hi, we're sorry to hear your information was affected by a data breach and understand the concern this raises. We've opened a dedicated review of your file for any unusual account activity or new inquiries tied to the exposure, and we recommend placing a free credit freeze through our portal while that review is underway; we'll follow up in writing with our findings and any protective steps already taken on your file.",
+    "rouge_l": {
+      "precision": 0.12290502793296089,
+      "recall": 0.29333333333333333,
+      "f1": 0.1732283464566929
+    },
+    "embedding_similarity": 0.8639819622039795
+  },
+  {
+    "id": "loan_servicing-011",
+    "category": "loan_servicing",
+    "incoming_email": "Back in XXXX, of this year, I was behind on my escrow account, by {$1000.00}. So my payment went up to {$780.00}, Starting XXXXXXXX XXXX. They take, XXXX XXXXXXXX month out of each payment for Escrow. I am caught up on escrow and the amount in there, Freedom Mortgage says on statement, either stays the same or goes down. I've tried calling their 3 phone lines. The 1st one is just a recording telling me what i owe and that's it. The 2nd one is not in service and the 3d one, I tried telling the lady what should be in my escrow after paying {$780.00}, for 4 months. She hung up on me. Just got my statement for XXXX ( late ). Now they are charging me 2 months of {$780.00}, plus a late fee. Last month and this month, I sent {$700.00}. Cause I feel that my escrow should be caught up and that they are Frauding me out of alotbof money, that I can not addordon this 80 year old house. I can go to my bank and get all checked printed up from XXXX till now. And all recent statements. If They don't fix this issue. I'm suing Freedom Mortgage for the outstanding principle on this loan. I do know, this complaints against them with the XXXX XXXX XXXX",
+    "generated_reply": "Hi, we're sorry for the frustration you've experienced and the difficulty reaching someone who could address your escrow concerns. We've reviewed your account and can confirm you were behind $1,000 on escrow, your payment increased to $780.00 starting in [month/year], and you've made payments of $700.00 for the last two months while bringing your escrow current.\n\nWe recognize the disconnect between what you've calculated your escrow balance should be and what's showing on your statement, as well as the late fees that were applied. We're assigning a dedicated account specialist to conduct a full reconciliation of your escrow account from [month/year] through now, verify the accurate current balance, and review whether those recent charges should be adjusted. They'll contact you directly within 2 business days with a detailed written breakdown and next steps.",
+    "retrieved_context_ids": [
+      "billing-009",
+      "loan_servicing-004",
+      "money_transfer-001"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 2,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 3,
+      "overall": 3.4,
+      "rationale": "The reply addresses the core complaint (escrow discrepancy and late fees) with appropriate empathy and commits to a full reconciliation, which is relevant. However, it invents specific details (e.g., \"confirmed you were behind $1,000 on escrow\" and \"you've made payments of $700.00 for the last two months\") that are stated in the original email but then filled in with placeholder brackets [month/year] rather than actual dates, undermining groundedness. The reply ignores the customer's severe frustration with multiple failed contact attempts and the aggressive final point about legal action and regulatory complaints. Tone is professional and reassuring, but the response lacks concrete resolution details (the reference example shows actual reversals and fixes, whereas this only promises future investigation). The 2-business-day timeline is actionable, but the lack of specifics about what happens if the escrow is indeed current, as the customer claims, leaves the resolution path unclear."
+    },
+    "reference_reply": "Hi, we're sorry for the phone-line issues and the conflicting escrow information. We've reviewed your escrow account and confirmed the shortage was fully caught up as of your payments through the period you described; the additional charge reflects a delayed posting error on our end, not a new shortage. We've reversed the extra {$780.00} and the late fee, and repaired the non-functioning phone line for escrow inquiries.",
+    "rouge_l": {
+      "precision": 0.18493150684931506,
+      "recall": 0.3698630136986301,
+      "f1": 0.2465753424657534
+    },
+    "embedding_similarity": 0.868730902671814
+  },
+  {
+    "id": "loan_servicing-012",
+    "category": "loan_servicing",
+    "incoming_email": "Lease is ending and I wanted to buy the vehicle; was told that in Florida and North Carolina you must go thru the dealerships. None of the dealers would allow me to buy the car for the lease buy-out that is contractual ; they wanted to charge market price for the car. They required me to pay an extra {$3500.00} on a {$20000.00} buy out. I have a contract to buy for {$20000.00} but no dealership will honor and you can't buy directly from XXXX. THIS IS A CONSUMER FRAUD AT THE HIGHEST LEVEL.",
+    "generated_reply": "Hi, we understand your frustration about the lease buyout process. We've received your concern that dealerships in Florida and North Carolina are refusing to honor your contractual $20,000 buyout price and instead demanding an additional $3,500 (market price of $23,500). We're reviewing your lease agreement and the communications you've had with the dealerships to determine what options are available to enforce the buyout terms you contracted for. We'll follow up with you within 5 business days with next steps.",
+    "retrieved_context_ids": [
+      "loan_servicing-002",
+      "billing-009",
+      "collections-007"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 4,
+      "completeness": 2,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 3.4,
+      "rationale": "The reply correctly identifies the core issue (dealerships refusing to honor the $20k contractual buyout) and acknowledges the customer's frustration with appropriate tone. However, it critically fails to provide the solution the company can actually offer: processing the buyout directly at the contractual price, which the example resolution demonstrates is available. Instead, it vaguely commits to \"reviewing\" and \"following up,\" leaving the customer with no immediate path forward despite having a clear remedy in hand. This significantly undermines actionability and completeness."
+    },
+    "reference_reply": "Hi, we're sorry for the experience at the dealership regarding your lease buyout. Your buyout price of {$20000.00} is set contractually in your lease agreement and dealerships are not authorized to add a markup on top of that contractual amount; we've flagged this to our dealer-network compliance team and can process the buyout directly with us at the contracted price if the dealership continues to decline.",
+    "rouge_l": {
+      "precision": 0.22093023255813954,
+      "recall": 0.2714285714285714,
+      "f1": 0.24358974358974358
+    },
+    "embedding_similarity": 0.8822177052497864
+  },
+  {
+    "id": "loan_servicing-013",
+    "category": "loan_servicing",
+    "incoming_email": "The company that initially had my loan, descended to sell my loan to a subsidiary company. I was told to wait until the transfer was complete. The subsidy or company was given the absolute wrong mailing address and wrong email. I was never contacted. I waited and instead got remarks on my credit report, this destroyed my credit. Even though they confirmed they had the wrong mailing address and did not contact me, they do not want to claim responsibility. I did as I was told and was punished for their mistake. Sloan should accept they mistake they already confirmed and admit it to the credit agencies too.",
+    "generated_reply": "Hi, we sincerely apologize for the transfer process errors that resulted in you receiving incorrect contact information and ultimately damaged your credit report. You're right that we confirmed the wrong mailing address and email were on file, and we take full responsibility for the impact this had on you while you were waiting in good faith for the transfer to complete. We're immediately filing a correction notice with the credit reporting agencies to reflect that the late remarks resulted from our administrative error during the loan transfer, not from any action on your part. We'll send you copies of all notices we file with the agencies and follow up within 10 business days with confirmation that the correction has been received and processed.",
+    "retrieved_context_ids": [
+      "money_transfer-005",
+      "loan_servicing-007",
+      "collections-005"
+    ],
+    "judge": {
+      "relevance": 5,
+      "groundedness": 5,
+      "completeness": 4,
+      "tone": 5,
+      "actionability": 4,
+      "overall": 4.6,
+      "rationale": "The reply directly addresses all key issues: acknowledges the confirmed error, accepts responsibility, and commits to filing credit corrections with the agencies\u2014exactly what the customer demanded. The tone is appropriately apologetic and validates the customer's frustration. The main limitations are: (1) \"correction notice\" could be clearer about whether this removes the negative marks entirely or just notes the error, and (2) the 10-day follow-up timeline adds a step not explicitly promised, which could delay resolution. Otherwise, the response is specific, grounded in the customer's account facts, and actionable."
+    },
+    "reference_reply": "Hi, we're sorry for the credit reporting impact caused by the mailing error during your loan transfer. Since we've confirmed internally that the wrong address and email were used and you were never properly notified, we're submitting a correction to remove the negative marks tied to this period from your credit file with all three bureaus, and will send written confirmation once that's processed.",
+    "rouge_l": {
+      "precision": 0.24603174603174602,
+      "recall": 0.45588235294117646,
+      "f1": 0.31958762886597936
+    },
+    "embedding_similarity": 0.9158353805541992
+  },
+  {
+    "id": "loan_servicing-014",
+    "category": "loan_servicing",
+    "incoming_email": "The company refused to provide me with the insurance requirements that had to be met for my property insurance. They forced me to carry insurance on buildings that are not salvageable or are in disrepair. The purchase price of the property was {$410000.00} and they were originally trying to make me carry {$700000.00} on the property. I felt like they targeted me and refused to provide documentation or communicate openly and honestly. It involved both the loan officer and the mortgage company.",
+    "generated_reply": "Hi, we're sorry for the frustration with the insurance requirements on your property loan. We understand your concern about being asked to carry $700,000 in coverage on a $410,000 property purchase, particularly on buildings in disrepair, and we apologize that the insurance requirements weren't clearly documented and communicated to you upfront.\n\nWe've reviewed your file and are working with both our loan and mortgage teams to provide you with a detailed written summary of the insurance requirements that apply to your specific property and loan terms. We'll send this documentation to you within 2 business days so you have clarity on what coverage is actually required going forward.",
+    "retrieved_context_ids": [
+      "loan_servicing-007",
+      "money_transfer-005",
+      "billing-009"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 2,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 3,
+      "overall": 3.4,
+      "rationale": "The reply appropriately acknowledges the core frustration (excessive coverage on a lower-value property and lack of documentation), and the tone is empathetic and professional. However, it falls short in groundedness by not explaining *why* the $700K requirement was made (full replacement cost vs. insurable value) \u2014 a critical detail the customer needs to understand the reasoning. The action proposed is somewhat vague (\"working with...teams\") without committing to a specific resolution, and it doesn't directly address whether the requirement will actually be corrected to a reasonable amount. The human example demonstrates a stronger response by explaining the basis for the original error and confirming a concrete correction has been made."
+    },
+    "reference_reply": "Hi, we're sorry for the lack of clarity around the insurance requirement. We've reviewed the file and the {$700000.00} coverage request was based on full replacement cost rather than the property's current condition; we've corrected this to reflect an amount more appropriate to the property's insurable value, closer to the {$410000.00} purchase price, and will send the updated requirement documentation directly.",
+    "rouge_l": {
+      "precision": 0.19298245614035087,
+      "recall": 0.3235294117647059,
+      "f1": 0.24175824175824173
+    },
+    "embedding_similarity": 0.8947440981864929
+  },
+  {
+    "id": "money_transfer-011",
+    "category": "money_transfer",
+    "incoming_email": "I have a Cash App account that I don't really use that frequently but I have a Cash a=App debit card that I use if needed. I linked that Cash App debit card to my XXXX and I linked my XXXX XXXX XXXX XXXX to use with both of these services I started getting unauthorized transactions on my XXXX XXXX Credit Card. When I contacted the fraud department they advised me to look over my Cash App and my XXXX Accounts and sure enough I had been being fraudulently charged for months. I have filed police reports and also started a credit monitoring service but I'm terrified this isn't going to stop all of my cards have been replaced and here I am XXXX months later and Im still being fraudulently charged for things I did not authorize.",
+    "generated_reply": "Hi, we're truly sorry you've been experiencing ongoing fraudulent charges across your accounts over these months \u2013 that must be incredibly frustrating, especially after taking the steps you have. We take unauthorized transactions very seriously and want to help resolve this immediately.\n\nTo properly investigate and stop these charges, we need to review the specific fraudulent transactions on your Cash App account and debit card. Can you provide us with:\n\n- The dates and amounts of the unauthorized charges you've noticed on your Cash App and linked card\n- Any transaction details or merchant names associated with the fraud\n- Your police report reference number(s)\n\nOnce we have these details, we'll conduct a full investigation, issue credits for the unauthorized amounts, and work to secure your account to prevent further fraudulent activity. We'll also ensure your Cash App and linked cards are fully protected going forward.\n\nPlease reply with this information at your earliest convenience, and we'll prioritize this right away.",
+    "retrieved_context_ids": [
+      "money_transfer-007",
+      "money_transfer-005",
+      "billing-006"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 3,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 3,
+      "overall": 3.6,
+      "rationale": "The reply appropriately acknowledges the customer's serious fraud situation and requests necessary transaction details to investigate. Tone is empathetic and professional. However, it falls short in groundedness by not referencing the customer's explicit statements about police reports and credit monitoring already filed, making it sound like investigation steps are being offered as novel solutions. Completeness is limited\u2014the reply doesn't address securing the common point of compromise (the linked accounts) or offer protective measures like account freezes or restricting card-linking mentioned in the resolution example. Actionability is adequate but could be stronger; it requests information but lacks concrete interim protective steps the customer can expect immediately, which matters given the ongoing fraudulent activity \"months later.\""
+    },
+    "reference_reply": "Hi, we're very sorry to hear about the ongoing fraudulent charges across your linked accounts. We've placed additional monitoring and a temporary freeze on new card-linking for your account while our fraud team traces the common point of compromise across your Cash App and linked cards; please forward the police report number so we can attach it to the case and expedite reimbursement for confirmed unauthorized charges.",
+    "rouge_l": {
+      "precision": 0.18292682926829268,
+      "recall": 0.42857142857142855,
+      "f1": 0.2564102564102564
+    },
+    "embedding_similarity": 0.9053927659988403
+  },
+  {
+    "id": "money_transfer-012",
+    "category": "money_transfer",
+    "incoming_email": "I was trying to learn more about stocks and trading and XXXX showed me some ads. Clicking XXXX of the ads introduced me to a XXXX group. The group was called \" XXXX XXXX XXXX ''. They were providing training on XXXX XXXX First, they gave all of the participating members {$500.00} test money to trade and increase profit for a week. After that, they stated from now on we are quite confident on our XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX So they encouraged us to invest and get more profit. I was hesitant but noticed other people ( later I understood that was part of the scam ) were investing a lot and making profits like XXXX a day. Later I also got encouraged by them and invested more. The trading platform is known as XXXXI only reported the major transactions here. I invested another XXXX through the XXXX XXXX XXXX XXXX XXXX XXXX XXXX As far as remember the XXXXXXXX XXXX XXXX XXXXXXXX. XXXX month ago they declared the cycle is over and now we should withdraw the amounts after paying taxes. I did not have money and did not withdraw. But I got scammed in another place and understood that this was also a scam.",
+    "generated_reply": "Hi, we're very sorry you fell victim to this investment scam. We understand how frustrating it is to have been misled by fake testimonials and promised returns, only to discover the trading platform and group were fraudulent from the start.\n\nWe're opening an investigation into the transactions you made through this scheme. To help us recover your funds, we'll need you to provide:\n\n- The specific amounts of each investment you made\n- The dates of those transactions\n- Any account or transaction reference numbers from the trading platform\n- The names or contact information for anyone who recruited or communicated with you in the group\n\nOnce we have these details, we can work with the payment processor and any relevant authorities to attempt recovery. We'll follow up with you within 5 business days with next steps and a timeline for the investigation.",
+    "retrieved_context_ids": [
+      "money_transfer-004",
+      "money_transfer-008",
+      "money_transfer-003"
+    ],
+    "judge": {
+      "relevance": 2,
+      "groundedness": 1,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 2,
+      "overall": 2.6,
+      "rationale": "The reply sounds empathetic and professional, but critically misrepresents the company's actual capabilities. The email contains multiple redactions and lacks clarity about whether the customer used the company's payment system or transferred funds directly to scammers. The suggested reply promises to \"open an investigation\" and \"work with the payment processor...to attempt recovery,\" which appears to contradict the human agent's example indicating that direct transfers to scam operators aren't recoverable through the company. The reply requests information the customer has already partially provided and makes unrealistic recovery promises without first establishing whether the transactions even ran through the company's systems, making it potentially misleading and setting inappropriate expectations."
+    },
+    "reference_reply": "Hi, thank you for reporting this. Based on what you've described, this matches a known investment-scam pattern using fabricated trading platforms, and unfortunately transfers made directly to a scam operator generally aren't recoverable through us since the payment authorization came from you. We can help file a fraud report with our financial crimes team, which may assist in any broader law enforcement investigation into the group involved.",
+    "rouge_l": {
+      "precision": 0.13286713286713286,
+      "recall": 0.2714285714285714,
+      "f1": 0.1784037558685446
+    },
+    "embedding_similarity": 0.9111706018447876
+  },
+  {
+    "id": "money_transfer-013",
+    "category": "money_transfer",
+    "incoming_email": "My family and I moved to XXXX XXXX days ago. I have XXXX checking accounts at my XXXX XXXX, XXXX in USD and another in XXXX XXXX. Chase allowed me to wire {$2000.00} to my USD account for a {$40.00} fee. However, when I tried to wire to my XXXX shilling account for a {$5.00} fee, Chase would not let me, citing compliance concerns. It seems to me that the same amount, same sender, same recipient, from the same bank, to the same bank, would come with the same compliance risks. It appears that I am being forced to transfer in US dollars solely to give Chase a {$40.00} fee instead of a {$5.00} fee.",
+    "generated_reply": "Hi, thank you for bringing this to our attention. I understand your frustration\u2014you successfully wired $2000.00 to your USD account with a $40.00 fee, but we declined your wire to your shilling account citing compliance concerns, even though both transfers involve the same amount, sender, recipient, and banks.\n\nYou're right that this inconsistency warrants explanation. Compliance flags can vary based on the specific destination currency and corridor, not just the transfer amount or parties involved, but I want to have our compliance team review why one wire was approved and the other wasn't given the similarities you've identified. \n\nI'm escalating this to our international wire team for a detailed review. They'll contact you within 5 business days with either an explanation of the specific compliance issue or approval to process your shilling wire at the $5.00 fee.",
+    "retrieved_context_ids": [
+      "account_access-005",
+      "account_access-008",
+      "money_transfer-004"
+    ],
+    "judge": {
+      "relevance": 4,
+      "groundedness": 4,
+      "completeness": 3,
+      "tone": 5,
+      "actionability": 3,
+      "overall": 3.8,
+      "rationale": "The reply directly addresses the customer's core concern\u2014the apparent inconsistency in compliance review between two similar wires\u2014and validates their frustration appropriately (relevance: 4; tone: 5). It acknowledges the customer's premise accurately and explains that currency corridors can trigger different compliance reviews (groundedness: 4). However, it falls short on completeness and actionability. The reply commits only to a review and 5-day contact window without offering an interim solution\u2014the human agent example offered to process the shilling wire manually with additional verification, providing immediate relief. The suggested reply leaves the customer without options or timeline clarity on when/whether the transfer can proceed (completeness: 3; actionability: 3)."
+    },
+    "reference_reply": "Hi, thank you for pointing this out. You're right that the compliance review differs based on destination currency rather than the underlying transaction risk profile, and we're forwarding this specific inconsistency to our international transfers policy team for review. In the meantime, we can process your Kenyan shilling transfer manually with additional verification at the standard {$5.00} fee rather than requiring the USD-only route.",
+    "rouge_l": {
+      "precision": 0.2191780821917808,
+      "recall": 0.47058823529411764,
+      "f1": 0.29906542056074764
+    },
+    "embedding_similarity": 0.8742969632148743
+  }
+]
