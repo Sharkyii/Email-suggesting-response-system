@@ -1,54 +1,64 @@
 # Hiver AI Reply Suggestion System
 
-A RAG-grounded system that drafts suggested replies to customer support
-emails, plus an evaluation harness that measures whether those suggestions
-are actually good — not just plausible-looking.
+This is a system that drafts suggested replies to customer support emails,
+plus (the part I actually spent most of my time on) an evaluation harness
+that tries to answer the harder question: are these suggestions *actually*
+good, or do they just look plausible?
 
 **Live demo:** https://huggingface.co/spaces/Shark26/hiver-email-reply-suggester
 
 ## Approach
 
-**Retrieval-augmented generation, not fine-tuning.** For each incoming
-email, the system embeds it, retrieves the most similar past (email, reply)
-pairs from a small labeled knowledge base, and asks Claude to draft a reply
-in that same voice/format, grounded in the specific facts of the new email
-(amounts, dates, account numbers) rather than a generic template.
+I went with retrieval-augmented generation instead of fine-tuning. For each
+incoming email, the system embeds it, pulls the most similar past
+(email, reply) pairs out of a small labeled knowledge base, and hands those
+to Claude as few-shot examples so it drafts a reply in the same voice and
+format — grounded in the actual facts of the new email (amounts, dates,
+account numbers) instead of a generic template.
 
-Fine-tuning was rejected for three reasons: the labeled dataset is small
-(53 training examples — nowhere near enough to fine-tune reliably), a shared
-inbox's resolved-ticket history changes constantly and a RAG index can absorb
-new examples instantly with no retraining, and RAG is inspectable — for any
-suggestion, you can show *which* past tickets it was grounded in, which
-matters for agent trust.
+Fine-tuning didn't make sense here for a few reasons. 53 training examples
+is nowhere near enough to fine-tune anything reliably. A shared inbox's
+resolved-ticket history also isn't static — new tickets get resolved every
+day, and a RAG index absorbs those instantly with no retraining, whereas a
+fine-tuned model would go stale. And RAG is inspectable: for any suggestion
+you can point at exactly which past tickets it was grounded in, which
+matters a lot if you want an agent to actually trust the suggestion instead
+of treating it as a black box.
 
-Retrieval is brute-force cosine similarity over `bge-small-en-v1.5`
-embeddings (`generator/embeddings.py`, `generator/retrieval.py`), not a
-vector database. At 53 training examples, an ANN index (Chroma/FAISS/etc.)
-adds a dependency and a failure mode for zero speed benefit over a single
-NumPy matrix multiply — it only earns its complexity at tens of thousands of
-vectors. Swapping in FAISS later is a ~20-line change since embeddings are
-already computed behind the same interface a vector DB would need.
+For retrieval itself I used plain brute-force cosine similarity over
+`bge-small-en-v1.5` embeddings (`generator/embeddings.py`,
+`generator/retrieval.py`) rather than reaching for a vector database. I did
+try to set up Chroma first, but honestly, at 53 training examples a vector
+DB is solving a problem I don't have — it's a dependency and a failure mode
+in exchange for zero speed benefit over a single NumPy matrix multiply. That
+trade flips once you're at tens of thousands of vectors, not before. If this
+ever needs to scale that far, swapping in FAISS is maybe a 20-line change,
+since the embedding step is already isolated behind the same interface a
+vector DB would sit behind.
 
-Generation and judging both use **Claude Haiku 4.5** (`claude-haiku-4-5-20251001`)
-— fast and inexpensive, which matters because every reply generation and every
-judge call is a live API request repeated per email in the eval loop.
+Generation and judging both run on **Claude Haiku 4.5**
+(`claude-haiku-4-5-20251001`). It's fast and cheap, which matters here
+because both a reply generation call and a judge call happen for every
+single email in the eval loop — that adds up quickly on a bigger model.
 
-## Dataset provenance
+## Where the dataset comes from
 
-The dataset is real consumer complaint narratives from the [CFPB Consumer
-Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
-public API (no auth required) — real, first-person, unedited text written by
-real people about real billing/account/credit/loan problems, functionally
-the same kind of message that lands in a company's support/billing@ shared
-inbox, just routed through a financial regulator instead. CFPB already
-redacts PII in the narrative text (replaced with `XXXX`), so no further
-scrubbing was needed.
+I didn't want to hand-write fake support emails — synthetic data tends to
+be too clean and doesn't stress-test anything. So instead the incoming
+emails are real consumer complaint narratives pulled from the [CFPB
+Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
+public API (no auth needed). These are real, first-person, unedited
+complaints about real billing/account/credit/loan problems — functionally
+the same kind of message that lands in a company's support@ or billing@
+inbox, just routed through a financial regulator instead of straight to the
+company. CFPB already redacts PII in the narrative (replaced with `XXXX`),
+so there was no extra scrubbing needed on my end.
 
-Pipeline (`data/`):
+The pipeline, in `data/`, has four steps:
 
-1. **`fetch_real_emails.py`** — pulls ~1200 real narratives across 6 CFPB
-   product categories, mapped onto shared-inbox-style categories mirroring
-   what Hiver customers actually handle:
+1. **`fetch_real_emails.py`** pulls ~1200 real narratives across 6 CFPB
+   product categories. I mapped those onto categories that mirror what a
+   Hiver customer's shared inbox would actually see:
 
    | CFPB product | Mapped category |
    |---|---|
@@ -59,81 +69,91 @@ Pipeline (`data/`):
    | Mortgage / Student loan / Vehicle loan or lease | `loan_servicing` |
    | Money transfer, virtual currency, or money service | `money_transfer` |
 
-2. **`curate_labeled_subset.py`** — selects a stratified 70-example subset
-   (by category × issue, so the labeled set covers the real spread of
-   sub-problems rather than just the most common one), preferring
-   medium-length narratives (80–260 words: long enough to contain a real,
-   specific ask; short enough to hand-author a quality reply for quickly).
+2. **`curate_labeled_subset.py`** picks a stratified 70-example subset —
+   stratified by category *and* issue, so the labeled set covers the real
+   spread of sub-problems instead of just whatever's most common. I biased
+   toward medium-length narratives (80–260 words): long enough to contain a
+   real, specific ask, short enough that I could hand-author a decent reply
+   for each one without it taking forever.
 
-3. **`authored_replies.py`** — a hand-authored reference reply for each of
-   the 70 curated real complaints, written the way a human agent would
-   actually resolve that specific issue (not a template).
+3. **`authored_replies.py`** is where I wrote a reference reply for each of
+   those 70 real complaints, the way I'd actually want a human agent to
+   resolve that specific issue — not a canned template.
 
-4. **`build_dataset.py`** — merges curated complaints + authored replies into
-   the final split:
+4. **`build_dataset.py`** merges the curated complaints with my authored
+   replies into the final split:
 
    | | count |
    |---|---|
-   | `train.jsonl` (RAG knowledge base) | 53 |
+   | `train.jsonl` (the RAG knowledge base) | 53 |
    | `test.jsonl` (held out, labeled) | 17 |
    | `unlabeled_pool.jsonl` (real, unlabeled) | 1204 |
 
-   Splits and per-category breakdown are in `data/dataset_stats.json`.
+   Full per-category breakdown is in `data/dataset_stats.json`.
 
-## Evaluation system
+## How I evaluated it
 
-**The core problem with exact-match metrics**: a suggested reply can be
-worded completely differently from any one reference reply and still be
-equally (or more) correct. So the *primary* accuracy signal is an
-**LLM-judge rubric** (`eval/llm_judge.py`), not string similarity.
+The thing I kept coming back to: exact-match metrics are the wrong bar for
+a generated reply. Two replies can be worded completely differently and
+both be equally correct, so scoring against a single reference string
+punishes good answers for not sounding like *my* answer. That's why the
+primary signal here is an **LLM-judge rubric** (`eval/llm_judge.py`), not
+string similarity.
 
-### LLM-judge rubric
+### The rubric
 
-Five axes, each scored 1–5, reference-free by default (works on any real
-email, labeled or not — most of the 1204-email real pool has no authored
-reference):
+Five axes, each scored 1–5, and it's reference-free by default (it needs to
+work on any real email, labeled or not — most of the 1204-email pool has no
+authored reference to compare against):
 
-- **relevance** — does it directly address what the customer actually asked?
-- **groundedness** — does it avoid inventing facts/figures not in the email
-  (a hallucinated refund amount is worse than a vaguer but honest reply)?
-- **completeness** — does it address every distinct ask, not just the first?
-- **tone** — professional and appropriately empathetic given the customer's
-  apparent frustration?
-- **actionability** — does it end with a concrete next step, rather than a
+- **relevance** — does it actually address what the customer asked?
+- **groundedness** — does it avoid inventing facts or figures that aren't in
+  the email? (A hallucinated refund amount is worse than a vaguer but
+  honest answer.)
+- **completeness** — does it cover every distinct ask, not just the first
+  one in a multi-part email?
+- **tone** — professional, and empathetic in proportion to how frustrated
+  the customer sounds?
+- **actionability** — does it end with a concrete next step, instead of a
   vague "we'll look into it"?
 
-`overall` is the unweighted mean of the five. A simple mean was chosen over
-a weighted average deliberately: a reply that nails tone but invents a
-dollar figure, or nails facts but ignores half the email, should not score
-well overall, and averaging keeps any single failure visible rather than
-letting strong axes fully compensate for a weak one.
+`overall` is just the plain mean of the five — no weighting. I thought
+about weighting groundedness higher since a hallucinated dollar figure feels
+worse than a slightly flat tone, but a flat average has a nice property: a
+reply that nails four axes and completely fails one doesn't get to hide
+behind its other scores. Any single bad failure stays visible in the
+overall number instead of getting averaged away.
 
-If a reference reply is available, it's passed to the judge as one
-additional data point ("here's how this was actually resolved") — not a
-target to match. The generated reply is still scored on its own merits.
+If a reference reply exists for a given email, I pass it to the judge as
+extra context ("here's how this was actually resolved") rather than as a
+target to match against — the generated reply still gets scored on its own
+merits, not on how close it is to that string.
 
 ### Backstop metrics
 
-`eval/metrics.py` also computes **ROUGE-L F1** and **embedding cosine
-similarity** against the reference reply, when one exists. These are cheap,
-deterministic signals reported alongside the judge score — not treated as
-the primary correctness measure, and the validation suite below
-demonstrates empirically why: a generic, low-value reply can share enough
-vocabulary/topic with the reference to score fine on ROUGE while still
-failing the judge rubric outright.
+`eval/metrics.py` also computes ROUGE-L F1 and embedding cosine similarity
+against the reference reply, where one exists. I report these alongside the
+judge score, but I don't treat them as the real correctness signal — and the
+validation suite below is basically the proof of why not: a generic,
+low-value reply can share enough vocabulary with the reference to score
+fine on ROUGE while still getting torn apart by the judge rubric.
 
-### Validation suite — does the judge actually measure quality?
+### Does the judge actually measure anything?
 
-`eval/validation_suite.py` is the answer to "how do you know your metric
-means anything?" For 5 real test-set emails, it scores the *actual authored
-reply* against four deliberately broken variants: **generic** (a template
-non-answer), **wrong_facts** (invents/contradicts a specific figure),
-**incomplete** (drops part of a multi-part request), and **rude**
-(dismissive tone). If the judge tracks real quality, the real reply should
-outscore every broken variant on every case.
+This was the part I was most worried about — it's easy to build an
+LLM-judge that produces confident-looking numbers that don't track
+anything real. `eval/validation_suite.py` is my attempt to check that
+before trusting it: for 5 real test-set emails, I score the *actual*
+authored reply against four deliberately broken versions of it —
+**generic** (a template non-answer), **wrong_facts** (invents or contradicts
+a specific figure), **incomplete** (drops part of a multi-part request),
+and **rude** (dismissive tone). If the judge is measuring real quality, the
+authored reply should beat every broken variant, every time.
 
-**Result: 20/20** — the real reply scored strictly higher than every broken
-variant, across all 5 cases (`eval/validation_results.json`).
+It did — **20/20**. The real reply scored strictly higher than all four
+broken variants across all 5 cases (`eval/validation_results.json`). That's
+the closest thing I have to ground truth without running a human annotation
+panel, and it's what convinced me the rubric is worth trusting.
 
 ## Results (full 17-example held-out test set, Haiku 4.5)
 
@@ -150,14 +170,16 @@ Embedding similarity (vs. ref):    0.881
 ```
 
 (`reports/results.json` has the full per-response breakdown — generated
-reply, retrieved context IDs, and judge rationale for each of the 17 test
-emails; `reports/summary.json` has the aggregate.)
+reply, retrieved context IDs, and the judge's rationale for each of the 17
+test emails; `reports/summary.json` is just the aggregate.)
 
-Tone is consistently strong; groundedness, completeness, and actionability
-are the weakest axes — the model sometimes speaks generically instead of
-committing to a concrete next step, or answers part of a multi-part
-complaint. This is exactly the kind of finding the rubric is designed to
-surface, since a single "looks fine" pass/fail check would have missed it.
+Tone is consistently the strongest axis; groundedness, completeness, and
+actionability are the weakest. In practice that means the model sometimes
+plays it generically safe instead of committing to a specific next step, or
+answers the easy half of a two-part complaint and drops the rest. That's
+exactly the kind of gap a single pass/fail check would have missed — the
+whole point of scoring on five separate axes instead of one blended
+"good/bad" number.
 
 ## Repo layout
 
@@ -178,26 +200,25 @@ pip install -r requirements.txt
 echo "ANTHROPIC_API_KEY=sk-..." > .env
 ```
 
-`.env` is read automatically by every script here (`generate.py`, `llm_judge.py`,
-`run_eval.py`, `app.py`) via `os.environ["ANTHROPIC_API_KEY"]` and is
-git-ignored, so it never gets committed. If you're running commands
-directly instead of relying on the scripts picking it up, export it into
-your shell first:
+Every script here (`generate.py`, `llm_judge.py`, `run_eval.py`, `app.py`)
+reads the key via `os.environ["ANTHROPIC_API_KEY"]`, and `.env` is
+git-ignored so it never ends up in the repo. If you're running things by
+hand rather than through the scripts, export it into your shell first:
 
 ```bash
 set -a && source .env && set +a
 ```
 
-**On the hosted demo** (Hugging Face Spaces), there is no `.env` file at
-all — the key is stored as an encrypted **Space secret** instead (Settings →
-Variables and secrets on the Space page, or via
+On the hosted demo (Hugging Face Spaces) there's no `.env` file at all — the
+key lives as an encrypted **Space secret** instead (Settings → Variables and
+secrets on the Space page, or programmatically via
 `huggingface_hub.HfApi().add_space_secret(repo_id, "ANTHROPIC_API_KEY", value)`).
-Spaces injects secrets as environment variables into the running container,
-so the same `os.environ["ANTHROPIC_API_KEY"]` code path picks it up with no
-code changes — only committed files are ever pushed to the Space, the key
-itself never enters git history.
+Spaces injects secrets into the running container as plain environment
+variables, so the exact same `os.environ[...]` code path picks it up with
+zero code changes — the key itself never touches git history either way.
 
-Rebuild the dataset from scratch (optional — `data/*.jsonl` is already committed):
+Rebuild the dataset from scratch (optional — `data/*.jsonl` is already
+committed, so you don't need to do this to run anything):
 
 ```bash
 python3 data/fetch_real_emails.py
@@ -213,7 +234,7 @@ python3 run_eval.py --n 3      # quick smoke test, first 3 examples
 python3 run_eval.py --pool --n 10   # sample from the 1204-email unlabeled real pool
 ```
 
-Sanity-check that the judge itself is measuring quality:
+Sanity-check that the judge itself is measuring something real:
 
 ```bash
 python3 eval/validation_suite.py
@@ -224,25 +245,26 @@ Launch the interactive demo:
 ```bash
 python3 app.py
 ```
+
 Then open the printed local URL. Pick a sample test-set email from the
 dropdown (or paste your own) to see the suggested reply, the past emails it
 was grounded in, and the live judge scores.
 
 ## Deployment
 
-The live demo above runs on a Hugging Face Space (`Shark26/hiver-email-reply-suggester`,
-free CPU tier). It's a separate, minimal deploy of just the runtime files
-(`app.py`, `requirements.txt`, `generator/`, `eval/llm_judge.py` +
-`eval/metrics.py`, and `data/train.jsonl` + `data/test.jsonl` — the RAG
-knowledge base and the dropdown's sample emails). The dataset-build scripts,
-validation suite, and eval reports stay in this GitHub repo only, since the
-Space only needs to serve the app.
+The live demo runs on a Hugging Face Space (`Shark26/hiver-email-reply-suggester`,
+free CPU tier). It's a separate, deliberately minimal deploy — just the
+runtime files (`app.py`, `requirements.txt`, `generator/`,
+`eval/llm_judge.py` + `eval/metrics.py`, and `data/train.jsonl` +
+`data/test.jsonl` for the RAG knowledge base and the dropdown's sample
+emails). The dataset-build scripts, validation suite, and eval reports only
+live in this GitHub repo, since the Space's only job is to serve the app.
 
 ## AI tool usage disclosure
 
 Built with Claude Code (Anthropic). Claude wrote the dataset pipeline, RAG
 generator, evaluation system (judge rubric, backstop metrics, validation
 suite), orchestration script, and Gradio demo, and authored the 70 reference
-replies for the curated CFPB complaints, under direction and review at each
-stage. Generation and judging at runtime use the Claude API
+replies for the curated CFPB complaints, under my direction and review at
+each stage. Generation and judging at runtime use the Claude API
 (`claude-haiku-4-5-20251001`).
